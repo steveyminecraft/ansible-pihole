@@ -5,7 +5,7 @@
   gather_facts: false
   vars:
     traefik_image: docker.io/library/traefik
-    traefik_version: v3.7.13
+    traefik_version: v3.7.20
     traefik_container_name: traefik
     traefik_restart_policy: unless-stopped
     traefik_network_name: proxy
