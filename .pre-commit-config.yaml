@@ -10,7 +10,7 @@ repos:
           - .yamllint
 
   - repo: https://github.com/ansible/ansible-lint
-    rev: v26.11.0
+    rev: v26.11.1
     hooks:
       - id: ansible-lint
         args:
@@ -21,6 +21,6 @@ repos:
         always_run: true
         pass_filenames: false
         additional_dependencies:
-          - ansible-core==2.22.0
+          - ansible-core==2.22.1
         env:
           ANSIBLE_CONFIG: ansible.cfg
