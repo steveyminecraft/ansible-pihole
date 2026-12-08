@@ -4,7 +4,7 @@ traefik_enabled: false
 
 # Pinned on purpose — bump this variable to upgrade.
 traefik_image: docker.io/library/traefik
-traefik_version: v3.7.13
+traefik_version: v3.7.20
 traefik_container_name: traefik
 traefik_restart_policy: unless-stopped
 
