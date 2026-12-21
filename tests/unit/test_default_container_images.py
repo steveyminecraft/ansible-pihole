@@ -65,6 +65,8 @@ class DefaultContainerImagesTests(unittest.TestCase):
         self.assertIn("pihole/pihole:2026.06.0", images)
         self.assertIn("pihole/pihole:2026.07.2", images)
         self.assertIn("pihole/pihole:2026.11.0", images)
+        self.assertIn("mvance/unbound:1.19.3", images)
+        self.assertIn("vincejv/unbound:1.25.1", images)
 
     def test_image_key_preserves_image_tag_for_code_scanning_category(self) -> None:
         self.assertEqual(

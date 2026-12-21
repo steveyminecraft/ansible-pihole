@@ -6,14 +6,15 @@ unbound_compose_file: "{{ unbound_compose_dir }}/docker-compose.yml"
 # Image/container
 # Leave empty to select from unbound_image_arch_map based on the host architecture.
 # Set this explicitly in inventory to override the automatic selection.
+# klutchell/unbound is a maintained multi-arch rebuild of NLnet Labs Unbound.
 unbound_image: ""
-unbound_image_arch_default: "vincejv/unbound:1.25.1"
+unbound_image_arch_default: "klutchell/unbound:1.26.3"
 unbound_image_arch_map:
-  x86_64: "mvance/unbound:1.19.3"
-  amd64: "mvance/unbound:1.19.3"
-  aarch64: "vincejv/unbound:1.25.1"
-  arm64: "vincejv/unbound:1.25.1"
-  armv7l: "vincejv/unbound:1.25.1"
+  x86_64: "klutchell/unbound:1.26.3"
+  amd64: "klutchell/unbound:1.26.3"
+  aarch64: "klutchell/unbound:1.26.3"
+  arm64: "klutchell/unbound:1.26.3"
+  armv7l: "klutchell/unbound:1.26.3"
 unbound_container_name: "unbound"
 unbound_hostname: "{{ unbound_container_name }}"
 unbound_restart_policy: "unless-stopped"
@@ -39,21 +40,24 @@ unbound_logfile: ""
 unbound_log_time_ascii: true
 unbound_verbosity: 2
 
-# mvance logging toggles
+# Optional query logging toggles
 unbound_log_local_actions: false
 unbound_log_queries: false
 unbound_log_replies: false
 unbound_log_servfail: true
 
 ###############################################################################
-# BASIC SETTINGS (mvance-style)
+# BASIC SETTINGS
 ###############################################################################
 unbound_cache_max_ttl: 86400
-# Your original config used 0; mvance uses 300. Keep your "as domain intended".
+# Keep cache-min-ttl at 0 so records expire as the authoritative TTL intends.
 unbound_cache_min_ttl: 0
 
-unbound_directory: "/opt/unbound/etc/unbound"
-unbound_username: "_unbound"
+# klutchell compiles Unbound with run-dir /var/unbound and reads
+# /etc/unbound/unbound.conf. The process drops to user unbound (uid 101).
+unbound_directory: "/var/unbound"
+unbound_config_path: "/etc/unbound/unbound.conf"
+unbound_username: "unbound"
 
 # Extended DNS Errors
 unbound_ede: true
@@ -95,7 +99,7 @@ unbound_access_control:
 
 # Trust anchors. Leave chroot empty: the container is already isolated, and a
 # chroot of unbound_directory hides tls-cert-bundle and breaks DNS-over-TLS.
-unbound_auto_trust_anchor_file: "var/root.key"
+unbound_auto_trust_anchor_file: "/var/unbound/root.key"
 unbound_chroot: ""
 
 # Security toggles (mvance defaults, with your overrides retained)

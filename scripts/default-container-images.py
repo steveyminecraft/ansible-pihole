@@ -21,6 +21,8 @@ LEGACY_CODE_SCANNING_IMAGES = (
     "pihole/pihole:2026.06.0",
     "pihole/pihole:2026.07.2",
     "pihole/pihole:2026.11.0",
+    "mvance/unbound:1.19.3",
+    "vincejv/unbound:1.25.1",
 )
 
 
