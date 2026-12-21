@@ -16,6 +16,8 @@ PIHOLE_DEFAULTS = ROOT / "roles" / "pihole" / "defaults" / "main.yml"
 PIHOLE_COMPOSE = ROOT / "roles" / "pihole" / "templates" / "docker-compose.yml.j2"
 BOOTSTRAP = ROOT / "playbooks" / "bootstrap-pihole.yaml"
 UPDATE_PIHOLE = ROOT / "playbooks" / "update-pihole.yaml"
+CI_VALIDATE_TRAEFIK = ROOT / "playbooks" / "ci-validate-traefik.yaml"
+PINNED_TRAEFIK_VERSION = "v3.7.23"
 
 
 def load_yaml(path: Path):
@@ -122,6 +124,11 @@ class TraefikJinjaTests(unittest.TestCase):
         self.assertEqual(defaults["traefik_acme_email"], "")
         self.assertNotIn("latest", defaults["traefik_version"])
         self.assertTrue(str(defaults["traefik_version"]).startswith("v"))
+        self.assertEqual(defaults["traefik_version"], PINNED_TRAEFIK_VERSION)
+        self.assertEqual(
+            load_yaml(CI_VALIDATE_TRAEFIK)[0]["vars"]["traefik_version"],
+            PINNED_TRAEFIK_VERSION,
+        )
         self.assertEqual(defaults["traefik_container_runtime"], "docker")
         self.assertEqual(defaults["traefik_socket"], "auto")
 
