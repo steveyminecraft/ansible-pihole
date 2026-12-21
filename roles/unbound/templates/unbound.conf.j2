@@ -5,7 +5,7 @@ server:
     cache-max-ttl: {{ unbound_cache_max_ttl | default(86400) }}
     cache-min-ttl: {{ unbound_cache_min_ttl | default(0) }}
 
-    directory: "{{ unbound_directory | default('/opt/unbound/etc/unbound') }}"
+    directory: "{{ unbound_directory | default('/var/unbound') }}"
 
     ede: {{ (unbound_ede | default(true)) | ternary('yes','no') }}
     ede-serve-expired: {{ (unbound_ede_serve_expired | default(true)) | ternary('yes','no') }}
@@ -17,7 +17,7 @@ server:
 
     rrset-roundrobin: {{ (unbound_rrset_roundrobin | default(true)) | ternary('yes','no') }}
 
-    username: "{{ unbound_username | default('_unbound') }}"
+    username: "{{ unbound_username | default('unbound') }}"
 
     ###########################################################################
     # LOGGING
@@ -57,7 +57,7 @@ server:
 {% if unbound_forward_addrs | default([]) | length > 0 %}
     module-config: "iterator"
 {% else %}
-    auto-trust-anchor-file: "{{ unbound_auto_trust_anchor_file | default('var/root.key') }}"
+    auto-trust-anchor-file: "{{ unbound_auto_trust_anchor_file | default('/var/unbound/root.key') }}"
 {% endif %}
 {% if unbound_chroot | default('') | length > 0 %}
     chroot: "{{ unbound_chroot }}"
@@ -118,7 +118,7 @@ server:
     do-ip6: {{ (unbound_do_ip6 | default(true)) | ternary('yes','no') }}
     prefer-ip6: {{ (unbound_prefer_ip6 | default(false)) | ternary('yes','no') }}
 {% if unbound_root_hints_path | default('/var/lib/unbound/root.hints') | length > 0 %}
-    root-hints: "{{ unbound_root_hints_path | default('/opt/unbound/etc/unbound/root.hints') }}"
+    root-hints: "{{ unbound_root_hints_path | default('/var/unbound/root.hints') }}"
 {% endif %}
 
     ###########################################################################
@@ -151,15 +151,8 @@ server:
     so-rcvbuf: {{ unbound_so_rcvbuf | default('1m') }}
 
     ###########################################################################
-    # LOCAL ZONE
-    ###########################################################################
-    include: /opt/unbound/etc/unbound/a-records.conf
-    include: /opt/unbound/etc/unbound/srv-records.conf
-
-    ###########################################################################
     # FORWARD ZONE
     ###########################################################################
-    # Do not include the image forward-records.conf (Cloudflare DoT on 853).
     # Recurse from root hints unless unbound_forward_addrs is set (Vagrant labs
     # that intercept root NS replies as recursive THROWAWAY).
 {% if unbound_forward_addrs | default([]) | length > 0 %}

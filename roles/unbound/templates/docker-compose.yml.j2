@@ -4,7 +4,7 @@ networks:
     external: true
 services:
   unbound:
-    image: {{ unbound_effective_image | default(unbound_image | default('mvance/unbound:latest')) }}
+    image: {{ unbound_effective_image | default(unbound_image | default('klutchell/unbound:1.26.3')) }}
     container_name: "{{ unbound_container_name | default('unbound') }}"
     hostname: {{ unbound_hostname | default('unbound') }}
     restart: {{ unbound_restart_policy | default('unless-stopped') }}
@@ -19,5 +19,5 @@ services:
       - "{{ unbound_publish_host_ip | default('127.0.0.1') }}:{{ unbound_publish_host_port | default(unbound_port | default(5335)) }}:{{ unbound_port | default(5335) }}/udp"
 {% endif %}
     volumes:
-      - {{ unbound_compose_dir }}/unbound/unbound.conf:{{ unbound_directory }}/unbound.conf:ro
+      - {{ unbound_compose_dir }}/unbound/unbound.conf:{{ unbound_config_path | default('/etc/unbound/unbound.conf') }}:ro
       - {{ unbound_root_hints_host_path }}:{{ unbound_root_hints_path }}:ro

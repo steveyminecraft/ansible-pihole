@@ -15,16 +15,16 @@ Runs Unbound DNS resolver in Docker via Docker Compose v2.
 - `unbound_chroot` (empty by default; do not chroot inside the container)
 - Recursion uses root hints unless `unbound_forward_addrs` is set. Vagrant
   inventories forward to `1.1.1.1`/`8.8.8.8` because lab DNS intercepts root NS.
-  The mvance image `forward-records.conf` (DoT on 853) is not included.
+  The role does not add a public DNS-over-TLS forward.
 - `unbound_do_ip6` defaults to `false` (Docker IPv6 is off unless opted in).
 - After compose, the role refreshes Docker NAT fallback so `dns_net` can egress.
 - Verify queries Unbound via `nsenter` to `127.0.0.1` in the container netns
   (host `dig` to the bridge IP times out when Docker does not manage iptables).
 - `unbound_image` (default empty, selects from `unbound_image_arch_map`)
 
-The default image map uses pinned tags by architecture. x86_64/amd64 hosts use
-`mvance/unbound:1.19.3`; ARM hosts use `vincejv/unbound:1.25.1` because the
-`vincejv/unbound` repository does not publish a `1.19.3` tag.
+The default image is the pinned multi-arch `klutchell/unbound:1.26.3` build.
+Config is mounted at `/etc/unbound/unbound.conf`; the process uses
+`/var/unbound` and drops to user `unbound`.
 
 ## Example
 

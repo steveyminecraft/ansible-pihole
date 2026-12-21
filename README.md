@@ -330,14 +330,16 @@ By default the Unbound role chooses a pinned image from
 ```yaml
 unbound_image: ""  # empty means auto-select
 unbound_image_arch_map:
-  x86_64: "mvance/unbound:1.19.3"
-  amd64: "mvance/unbound:1.19.3"
-  aarch64: "vincejv/unbound:1.25.1"
-  arm64: "vincejv/unbound:1.25.1"
-  armv7l: "vincejv/unbound:1.25.1"
+  x86_64: "klutchell/unbound:1.26.3"
+  amd64: "klutchell/unbound:1.26.3"
+  aarch64: "klutchell/unbound:1.26.3"
+  arm64: "klutchell/unbound:1.26.3"
+  armv7l: "klutchell/unbound:1.26.3"
 ```
 
-Set `unbound_image` explicitly in inventory to override that selection. For Pi-hole v6, use `FTLCONF_dns_upstreams` rather than the older `PIHOLE_DNS_` variable:
+The same pinned `klutchell/unbound:1.26.3` image is used on every supported
+architecture. Set `unbound_image` explicitly in inventory to override that
+selection. For Pi-hole v6, use `FTLCONF_dns_upstreams` rather than the older `PIHOLE_DNS_` variable:
 
 ```yaml
 unbound_network_name: "dns_net"
@@ -362,9 +364,8 @@ unbound_publish_host_port: 5335
 Host-side probes still `dig` Unbound at its Docker IPv4 (Molecule verify,
 `check_pihole.sh`). Default `unbound_access_control` therefore allows loopback
 and RFC1918, not only `172.18.0.0/16`, so Vagrant hosts are not REFUSED when
-Docker does not manage iptables. Unbound recurses from root hints (no mvance
-Cloudflare DNS-over-TLS forward), and container chroot is disabled so TLS and
-trust-anchor paths stay valid. Vagrant guests set `docker_manage_iptables: false`;
+Docker does not manage iptables. Unbound recurses from root hints, and
+container chroot is disabled so TLS and trust-anchor paths stay valid. Vagrant guests set `docker_manage_iptables: false`;
 Debian/Ubuntu now write that into `daemon.json` and apply nftables masquerade
 plus FORWARD accept for Docker bridges (including `172.16.0.0/12`) so Unbound can
 reach root servers. Unbound verify uses `nsenter` inside the container netns.
